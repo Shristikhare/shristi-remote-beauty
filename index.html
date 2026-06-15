@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shristi Remote Beauty – Free Online Beauty Courses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --rose: #C8636A;
+    --rose-light: #F2D5D6;
+    --rose-dark: #8B3A3F;
+    --gold: #C9A96E;
+    --gold-light: #F5EDD8;
+    --ivory: #FAF7F3;
+    --charcoal: #1E1616;
+    --muted: #6B5E5E;
+    --white: #FFFFFF;
+    --border: #E8DAD4;
+    --section-gap: 100px;
+    --radius: 16px;
+    --radius-sm: 8px;
+    --transition: 0.35s cubic-bezier(.4,0,.2,1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    line-height: 1.15;
+    font-weight: 400;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(250,247,243,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow var(--transition);
+  }
+  nav.scrolled { box-shadow: 0 2px 24px rgba(30,22,22,0.08); }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px; text-decoration: none;
+  }
+  .logo-mark {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, var(--rose), var(--gold));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    color: white; font-size: 18px; font-style: italic;
+    flex-shrink: 0;
+  }
+  .logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 600;
+    color: var(--charcoal); letter-spacing: 0.02em;
+    line-height: 1.1;
+  }
+  .logo-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--muted); display: block;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; font-size: 14px; font-weight: 500;
+    color: var(--muted); letter-spacing: 0.04em;
+    transition: color var(--transition);
+  }
+  .nav-links a:hover { color: var(--rose); }
+
+  .nav-cta {
+    background: var(--rose); color: white;
+    padding: 10px 24px; border-radius: 50px;
+    text-decoration: none; font-size: 13px; font-weight: 600;
+    letter-spacing: 0.05em;
+    transition: background var(--transition), transform var(--transition);
+  }
+  .nav-cta:hover { background: var(--rose-dark); transform: translateY(-1px); }
+
+  .hamburger {
+    display: none; background: none; border: none; cursor: pointer;
+    flex-direction: column; gap: 5px; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--charcoal); border-radius: 2px;
+    transition: var(--transition);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 60px 80px;
+    gap: 60px;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -100px;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,99,106,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold-light); border: 1px solid var(--gold);
+    padding: 6px 16px; border-radius: 50px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--rose-dark);
+    margin-bottom: 28px;
+  }
+  .hero-badge::before {
+    content: '✦'; color: var(--gold); font-size: 10px;
+  }
+
+  .hero h1 {
+    font-size: clamp(48px, 6vw, 80px);
+    color: var(--charcoal);
+    line-height: 1.05;
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rose);
+    position: relative;
+  }
+  .hero h1 em::after {
+    content: '';
+    position: absolute; left: 0; bottom: -4px;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    border-radius: 2px;
+  }
+
+  .hero-desc {
+    font-size: 17px; line-height: 1.75;
+    color: var(--muted); max-width: 480px;
+    margin-bottom: 40px;
+  }
+
+  .hero-actions {
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+    color: white; padding: 16px 36px; border-radius: 50px;
+    text-decoration: none; font-size: 15px; font-weight: 600;
+    letter-spacing: 0.03em;
+    box-shadow: 0 8px 28px rgba(200,99,106,0.35);
+    transition: transform var(--transition), box-shadow var(--transition);
+    border: none; cursor: pointer; display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(200,99,106,0.45); }
+
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--charcoal); font-size: 15px; font-weight: 500;
+    text-decoration: none; padding: 16px 24px;
+    transition: color var(--transition);
+  }
+  .btn-secondary:hover { color: var(--rose); }
+  .btn-secondary svg { transition: transform var(--transition); }
+  .btn-secondary:hover svg { transform: translateX(4px); }
+
+  .hero-stats {
+    display: flex; gap: 36px; margin-top: 48px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+  .stat-item { text-align: left; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px; font-weight: 600;
+    color: var(--charcoal); line-height: 1;
+  }
+  .stat-num span { color: var(--rose); }
+  .stat-label {
+    font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--muted); margin-top: 4px;
+  }
+
+  /* Hero Visual */
+  .hero-visual {
+    position: relative; display: flex; justify-content: center; align-items: center;
+  }
+  .hero-card {
+    width: 100%; max-width: 460px;
+    background: white;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 32px 80px rgba(30,22,22,0.14);
+    position: relative;
+  }
+  .hero-card-image {
+    height: 320px;
+    background: linear-gradient(160deg, #F2D5D6 0%, #F5EDD8 50%, #C8636A 100%);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-card-image .makeup-icon {
+    font-size: 90px; opacity: 0.3; position: absolute;
+    animation: floatIcon 4s ease-in-out infinite;
+  }
+  .hero-card-image .makeup-icon:nth-child(2) { top: 20px; right: 30px; font-size: 50px; opacity: 0.2; animation-delay: 1s; }
+  .hero-card-image .makeup-icon:nth-child(3) { bottom: 30px; left: 40px; font-size: 45px; opacity: 0.2; animation-delay: 2s; }
+  @keyframes floatIcon {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+  .hero-card-text {
+    padding: 28px 28px 24px;
+  }
+  .card-eyebrow {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--rose); font-weight: 600; margin-bottom: 8px;
+  }
+  .hero-card-text h3 {
+    font-size: 22px; margin-bottom: 8px;
+  }
+  .hero-card-text p {
+    font-size: 14px; color: var(--muted); line-height: 1.6;
+  }
+  .card-free-tag {
+    position: absolute; top: 20px; left: 20px;
+    background: white; color: var(--rose-dark);
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 6px 14px; border-radius: 50px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  }
+
+  .float-badge {
+    position: absolute;
+    background: white; border-radius: 16px;
+    padding: 14px 18px;
+    box-shadow: 0 8px 30px rgba(30,22,22,0.12);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .float-badge-1 { top: 20px; right: -20px; }
+  .float-badge-2 { bottom: 40px; left: -30px; }
+  .float-badge .badge-icon { font-size: 24px; }
+  .float-badge .badge-text { font-size: 12px; font-weight: 500; line-height: 1.4; }
+  .float-badge .badge-text strong { display: block; font-size: 14px; }
+
+  /* ── MARQUEE ── */
+  .marquee-section {
+    background: var(--rose);
+    padding: 18px 0; overflow: hidden;
+  }
+  .marquee-track {
+    display: flex; gap: 0;
+    animation: marquee 22s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 0 36px;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: rgba(255,255,255,0.9);
+  }
+  .marquee-item::before { content: '✦'; color: rgba(255,255,255,0.5); font-size: 9px; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SECTIONS SHARED ── */
+  section { padding: var(--section-gap) 60px; }
+
+  .section-eyebrow {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--rose); font-weight: 600; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-eyebrow::before {
+    content: ''; display: inline-block;
+    width: 28px; height: 1.5px; background: var(--gold);
+  }
+
+  .section-title {
+    font-size: clamp(36px, 4vw, 54px);
+    color: var(--charcoal); margin-bottom: 16px;
+  }
+  .section-desc {
+    font-size: 16px; color: var(--muted); line-height: 1.75;
+    max-width: 560px; margin-bottom: 60px;
+  }
+
+  /* ── COURSES ── */
+  #courses { background: white; }
+
+  .courses-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 56px; flex-wrap: wrap; gap: 24px;
+  }
+
+  .filter-tabs {
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .filter-tab {
+    padding: 8px 20px; border-radius: 50px; font-size: 13px; font-weight: 500;
+    cursor: pointer; border: 1.5px solid var(--border);
+    background: transparent; color: var(--muted);
+    transition: all var(--transition);
+  }
+  .filter-tab.active, .filter-tab:hover {
+    background: var(--rose); border-color: var(--rose); color: white;
+  }
+
+  .courses-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 28px;
+  }
+
+  .course-card {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+    background: var(--ivory);
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    cursor: pointer;
+    display: flex; flex-direction: column;
+  }
+  .course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(200,99,106,0.15);
+    border-color: var(--rose-light);
+  }
+
+  .course-thumb {
+    height: 200px;
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .course-thumb-icon { font-size: 64px; z-index: 1; position: relative; }
+  .course-thumb::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.08));
+  }
+  .course-badge-free {
+    position: absolute; top: 14px; left: 14px; z-index: 2;
+    background: var(--rose); color: white;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 5px 12px; border-radius: 50px;
+  }
+  .course-badge-level {
+    position: absolute; top: 14px; right: 14px; z-index: 2;
+    background: rgba(255,255,255,0.88); backdrop-filter: blur(4px);
+    color: var(--charcoal); font-size: 11px; font-weight: 500;
+    padding: 5px 12px; border-radius: 50px;
+  }
+
+  .course-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+  .course-category {
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--rose); font-weight: 600; margin-bottom: 8px;
+  }
+  .course-body h3 {
+    font-size: 22px; margin-bottom: 10px; color: var(--charcoal);
+  }
+  .course-body p {
+    font-size: 14px; color: var(--muted); line-height: 1.65; flex: 1;
+  }
+  .course-meta {
+    display: flex; gap: 16px; margin-top: 20px;
+    padding-top: 16px; border-top: 1px solid var(--border);
+  }
+  .course-meta-item {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 12px; color: var(--muted);
+  }
+  .course-meta-item svg { opacity: 0.6; }
+  .course-enroll-btn {
+    display: block; text-align: center; margin-top: 18px;
+    background: transparent; border: 1.5px solid var(--rose);
+    color: var(--rose); padding: 11px;
+    border-radius: var(--radius-sm); font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all var(--transition);
+    text-decoration: none;
+  }
+  .course-enroll-btn:hover {
+    background: var(--rose); color: white;
+  }
+
+  /* ── HOW IT WORKS ── */
+  #how-it-works { background: var(--ivory); }
+
+  .steps-container {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 24px; position: relative;
+  }
+  .steps-container::before {
+    content: '';
+    position: absolute; top: 40px; left: 10%; right: 10%;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--rose-light), var(--rose-light), transparent);
+    z-index: 0;
+  }
+
+  .step-card {
+    text-align: center; position: relative; z-index: 1; padding: 20px 10px;
+  }
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose-light), white);
+    border: 2px solid var(--rose);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 600; color: var(--rose);
+    box-shadow: 0 4px 16px rgba(200,99,106,0.2);
+  }
+  .step-icon { font-size: 28px; margin-bottom: 12px; }
+  .step-card h3 { font-size: 20px; margin-bottom: 10px; }
+  .step-card p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+  /* ── INSTRUCTOR ── */
+  #instructor { background: white; }
+  .instructor-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+
+  .instructor-visual {
+    position: relative;
+  }
+  .instructor-photo-wrap {
+    width: 100%; aspect-ratio: 4/5;
+    border-radius: 24px; overflow: hidden;
+    background: linear-gradient(160deg, var(--rose-light) 0%, var(--gold-light) 60%, var(--rose) 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .instructor-photo-wrap .big-emoji { font-size: 120px; opacity: 0.35; }
+  .instructor-photo-wrap::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(200,99,106,0.3), transparent 50%);
+  }
+  .instr-badge {
+    position: absolute; bottom: -16px; right: -16px;
+    background: white; border-radius: 16px; padding: 18px 22px;
+    box-shadow: 0 12px 40px rgba(30,22,22,0.12);
+    text-align: center;
+  }
+  .instr-badge .big { font-size: 32px; font-weight: 700; color: var(--rose); font-family: 'Cormorant Garamond', serif; }
+  .instr-badge .small { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+  .instructor-content .section-eyebrow { margin-bottom: 12px; }
+  .instructor-content h2 { font-size: 44px; margin-bottom: 20px; }
+  .instructor-content p { font-size: 16px; color: var(--muted); line-height: 1.8; margin-bottom: 16px; }
+
+  .instructor-skills {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px;
+  }
+  .skill-pill {
+    padding: 8px 18px; border-radius: 50px; font-size: 13px; font-weight: 500;
+    background: var(--rose-light); color: var(--rose-dark); border: 1px solid rgba(200,99,106,0.2);
+  }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--charcoal); }
+  #testimonials .section-eyebrow { color: var(--gold); }
+  #testimonials .section-title { color: white; }
+  #testimonials .section-desc { color: rgba(255,255,255,0.5); }
+
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .testimonial-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius); padding: 32px;
+    transition: background var(--transition), border-color var(--transition);
+  }
+  .testimonial-card:hover {
+    background: rgba(200,99,106,0.1); border-color: rgba(200,99,106,0.3);
+  }
+  .stars { color: var(--gold); font-size: 18px; margin-bottom: 18px; letter-spacing: 2px; }
+  .testimonial-text {
+    font-size: 16px; color: rgba(255,255,255,0.75); line-height: 1.75; margin-bottom: 24px;
+    font-style: italic; font-family: 'Cormorant Garamond', serif;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    background: linear-gradient(135deg, var(--rose), var(--gold));
+    color: white; font-weight: 600; font-family: 'Cormorant Garamond', serif;
+  }
+  .author-name { font-size: 15px; font-weight: 600; color: white; }
+  .author-course { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+  /* ── ENROLL FORM ── */
+  #enroll { background: var(--ivory); }
+
+  .enroll-container {
+    max-width: 720px; margin: 0 auto; text-align: center;
+  }
+  .enroll-container .section-eyebrow { justify-content: center; }
+  .enroll-container .section-title { font-size: clamp(38px, 4vw, 56px); }
+  .enroll-container .section-desc { margin: 0 auto 48px; }
+
+  .enroll-form {
+    background: white; border-radius: 24px;
+    padding: 48px; border: 1.5px solid var(--border);
+    box-shadow: 0 16px 60px rgba(30,22,22,0.08);
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+  .form-row.single { grid-template-columns: 1fr; }
+
+  .field-group { display: flex; flex-direction: column; gap: 6px; text-align: left; }
+  .field-group label {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--charcoal);
+  }
+  .field-group input, .field-group select, .field-group textarea {
+    padding: 14px 18px; border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border); background: var(--ivory);
+    font-family: 'DM Sans', sans-serif; font-size: 15px; color: var(--charcoal);
+    transition: border-color var(--transition), box-shadow var(--transition);
+    outline: none; appearance: none; width: 100%;
+  }
+  .field-group input:focus, .field-group select:focus, .field-group textarea:focus {
+    border-color: var(--rose); box-shadow: 0 0 0 3px rgba(200,99,106,0.12);
+  }
+  .field-group textarea { resize: none; height: 100px; }
+
+  .form-submit {
+    margin-top: 32px;
+  }
+  .form-submit button {
+    width: 100%; padding: 18px;
+    background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+    color: white; border: none; border-radius: 50px;
+    font-size: 16px; font-weight: 600; letter-spacing: 0.05em;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    box-shadow: 0 8px 28px rgba(200,99,106,0.35);
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+  .form-submit button:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(200,99,106,0.45); }
+
+  .form-note { font-size: 13px; color: var(--muted); margin-top: 14px; }
+  .form-note span { color: var(--rose); }
+
+  /* Success Message */
+  .success-msg {
+    display: none; padding: 20px; background: var(--gold-light);
+    border: 1.5px solid var(--gold); border-radius: var(--radius-sm);
+    color: var(--rose-dark); font-weight: 500; margin-top: 20px;
+    text-align: center;
+  }
+  .success-msg.show { display: block; animation: fadeIn .4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal); color: rgba(255,255,255,0.6);
+    padding: 64px 60px 40px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 56px;
+  }
+  .footer-brand { }
+  .footer-brand .logo-text { color: white; font-size: 26px; }
+  .footer-brand .logo-sub { color: rgba(255,255,255,0.4); }
+  .footer-brand p {
+    font-size: 14px; line-height: 1.75; color: rgba(255,255,255,0.5);
+    margin-top: 16px; max-width: 260px;
+  }
+  .footer-socials { display: flex; gap: 12px; margin-top: 24px; }
+  .social-link {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; font-size: 16px;
+    transition: background var(--transition), border-color var(--transition);
+  }
+  .social-link:hover { background: var(--rose); border-color: var(--rose); }
+
+  .footer-col h4 {
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: white; margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-col a {
+    text-decoration: none; font-size: 14px; color: rgba(255,255,255,0.5);
+    transition: color var(--transition);
+  }
+  .footer-col a:hover { color: var(--rose); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 28px; display: flex; justify-content: space-between;
+    align-items: center; font-size: 13px; color: rgba(255,255,255,0.3);
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 999;
+    background: rgba(30,22,22,0.7); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center;
+    animation: fadeIn .3s ease;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white; border-radius: 24px; width: 90%; max-width: 520px;
+    padding: 48px; position: relative; max-height: 90vh; overflow-y: auto;
+    animation: slideUp .3s ease;
+  }
+  @keyframes slideUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .modal-close {
+    position: absolute; top: 20px; right: 20px;
+    background: var(--border); border: none; cursor: pointer;
+    width: 34px; height: 34px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; transition: background var(--transition);
+  }
+  .modal-close:hover { background: var(--rose-light); }
+  .modal h2 { font-size: 32px; margin-bottom: 8px; }
+  .modal .modal-sub { font-size: 15px; color: var(--muted); margin-bottom: 28px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    nav { padding: 16px 30px; }
+    .hero { padding: 100px 30px 60px; gap: 40px; }
+    section { padding: var(--section-gap) 30px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    footer { padding: 48px 30px 32px; }
+    .instructor-grid { gap: 40px; }
+    .steps-container { grid-template-columns: repeat(2, 1fr); }
+    .steps-container::before { display: none; }
+  }
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    nav { padding: 14px 20px; }
+    .hero { grid-template-columns: 1fr; padding: 90px 20px 60px; text-align: center; }
+    .hero::before { display: none; }
+    .hero-desc, .hero-stats { max-width: 100%; }
+    .hero-stats { justify-content: center; }
+    .hero-visual { margin-top: 20px; }
+    .float-badge { display: none; }
+    section { padding: 70px 20px; }
+    .courses-header { flex-direction: column; align-items: flex-start; }
+    .instructor-grid { grid-template-columns: 1fr; }
+    .instructor-visual { max-width: 380px; margin: 0 auto; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    footer { padding: 48px 20px 28px; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    .enroll-form { padding: 28px 20px; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-actions { justify-content: center; }
+  }
+
+  /* Mobile nav open */
+  .mobile-nav {
+    display: none; position: fixed; inset: 0; z-index: 98;
+    background: var(--ivory); padding: 80px 30px 40px;
+    flex-direction: column; gap: 36px; align-items: center; justify-content: center;
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a {
+    font-family: 'Cormorant Garamond', serif; font-size: 36px;
+    color: var(--charcoal); text-decoration: none;
+    transition: color var(--transition);
+  }
+  .mobile-nav a:hover { color: var(--rose); }
+</style>
+</head>
+<body>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#courses" onclick="closeMobileNav()">Courses</a>
+  <a href="#how-it-works" onclick="closeMobileNav()">How It Works</a>
+  <a href="#instructor" onclick="closeMobileNav()">Instructor</a>
+  <a href="#testimonials" onclick="closeMobileNav()">Reviews</a>
+  <a href="#enroll" onclick="closeMobileNav()" style="color:var(--rose)">Enroll Free</a>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="logo-mark">S</div>
+    <div class="logo-text">
+      Shristi
+      <span class="logo-sub">Remote Beauty</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#instructor">Instructor</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+  </ul>
+  <a href="#enroll" class="nav-cta">Enroll Free →</a>
+  <button class="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">100% Free · Work From Home</div>
+    <h1>
+      Learn Beauty<br/>from <em>Anywhere</em>,<br/>Earn Everywhere
+    </h1>
+    <p class="hero-desc">
+      Master professional makeup, threading, waxing, and bridal artistry from the comfort of your home. Live classes, expert guidance, and a certificate — all free.
+    </p>
+    <div class="hero-actions">
+      <a href="#enroll" class="btn-primary">Start Learning Free</a>
+      <a href="#courses" class="btn-secondary">
+        Browse Courses
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">12<span>+</span></div>
+        <div class="stat-label">Free Courses</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5<span>K+</span></div>
+        <div class="stat-label">Students Trained</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">98<span>%</span></div>
+        <div class="stat-label">Satisfaction Rate</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-card-image">
+        <span class="makeup-icon">💄</span>
+        <span class="makeup-icon">🪞</span>
+        <span class="makeup-icon">✨</span>
+        <div class="card-free-tag">FREE COURSE</div>
+      </div>
+      <div class="hero-card-text">
+        <div class="card-eyebrow">Featured · Bridal Makeup</div>
+        <h3>Complete Bridal Artistry</h3>
+        <p>From skin prep to final look — everything you need to create stunning bridal transformations.</p>
+      </div>
+    </div>
+    <div class="float-badge float-badge-1">
+      <span class="badge-icon">🎓</span>
+      <div class="badge-text">
+        <strong>Certificate</strong>
+        Included Free
+      </div>
+    </div>
+    <div class="float-badge float-badge-2">
+      <span class="badge-icon">📅</span>
+      <div class="badge-text">
+        <strong>Live Classes</strong>
+        Weekdays & Weekends
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item">Makeup Artistry</span>
+    <span class="marquee-item">Threading & Waxing</span>
+    <span class="marquee-item">Bridal Makeup</span>
+    <span class="marquee-item">Skin Care Basics</span>
+    <span class="marquee-item">Eye Makeup Mastery</span>
+    <span class="marquee-item">Nail Art</span>
+    <span class="marquee-item">Contouring & Highlighting</span>
+    <span class="marquee-item">Party Glam</span>
+    <span class="marquee-item">Work From Home</span>
+    <span class="marquee-item">Makeup Artistry</span>
+    <span class="marquee-item">Threading & Waxing</span>
+    <span class="marquee-item">Bridal Makeup</span>
+    <span class="marquee-item">Skin Care Basics</span>
+    <span class="marquee-item">Eye Makeup Mastery</span>
+    <span class="marquee-item">Nail Art</span>
+    <span class="marquee-item">Contouring & Highlighting</span>
+    <span class="marquee-item">Party Glam</span>
+    <span class="marquee-item">Work From Home</span>
+  </div>
+</div>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="courses-header">
+    <div>
+      <div class="section-eyebrow">Free Courses</div>
+      <h2 class="section-title">Choose Your<br/>Beauty Path</h2>
+      <p class="section-desc">All courses are taught live over video, with practise sessions and certificates.</p>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterCourses('all', this)">All</button>
+      <button class="filter-tab" onclick="filterCourses('makeup', this)">Makeup</button>
+      <button class="filter-tab" onclick="filterCourses('hair', this)">Hair & Threading</button>
+      <button class="filter-tab" onclick="filterCourses('bridal', this)">Bridal</button>
+      <button class="filter-tab" onclick="filterCourses('skin', this)">Skin & Waxing</button>
+    </div>
+  </div>
+
+  <div class="courses-grid" id="coursesGrid">
+    <!-- Cards injected by JS -->
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works">
+  <div style="text-align:center; max-width:640px; margin:0 auto 70px;">
+    <div class="section-eyebrow" style="justify-content:center;">Simple Process</div>
+    <h2 class="section-title">How Shristi Remote<br/>Beauty Works</h2>
+    <p class="section-desc" style="margin:0 auto;">From sign-up to certificate in four easy steps — no experience needed, no fees ever.</p>
+  </div>
+  <div class="steps-container">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div class="step-icon">📝</div>
+      <h3>Sign Up Free</h3>
+      <p>Fill in your name, number, and pick a course. No credit card, no hidden charges. Just your enthusiasm.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div class="step-icon">📅</div>
+      <h3>Get Your Schedule</h3>
+      <p>Receive your personalised class timetable on WhatsApp or email. Choose morning or evening batches.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div class="step-icon">💻</div>
+      <h3>Attend Live Classes</h3>
+      <p>Join video sessions from home. Watch demonstrations, practice along, and ask questions live.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <div class="step-icon">🎓</div>
+      <h3>Get Certified</h3>
+      <p>Complete your course and receive a professional digital certificate to build your beauty career.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUCTOR -->
+<section id="instructor">
+  <div class="instructor-grid">
+    <div class="instructor-visual">
+      <div class="instructor-photo-wrap">
+        <span class="big-emoji">👩‍🎨</span>
+      </div>
+      <div class="instr-badge">
+        <div class="big">10+</div>
+        <div class="small">Years<br/>Experience</div>
+      </div>
+    </div>
+    <div class="instructor-content">
+      <div class="section-eyebrow">Your Instructor</div>
+      <h2>Meet Shristi,<br/>Your Beauty Mentor</h2>
+      <p>Shristi is a certified beauty professional with over a decade of hands-on experience in bridal makeup, threading, waxing, and skin care. She has trained hundreds of students across India and believes that quality beauty education should be accessible to everyone — which is why every class at Shristi Remote Beauty is free.</p>
+      <p>With a warm teaching style and practical, step-by-step demonstrations, Shristi makes even complex techniques feel approachable for beginners and advanced students alike.</p>
+      <div class="instructor-skills">
+        <span class="skill-pill">Bridal Makeup</span>
+        <span class="skill-pill">Threading & Waxing</span>
+        <span class="skill-pill">Eye Artistry</span>
+        <span class="skill-pill">Skin Care</span>
+        <span class="skill-pill">Contouring</span>
+        <span class="skill-pill">Nail Art</span>
+        <span class="skill-pill">Party Glam</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div style="text-align:center; max-width:640px; margin:0 auto 56px;">
+    <div class="section-eyebrow" style="justify-content:center;">Student Love</div>
+    <h2 class="section-title" style="color:white;">What Our Students<br/>Are Saying</h2>
+    <p class="section-desc" style="margin:0 auto; color:rgba(255,255,255,0.5);">Real stories from women who built real beauty careers from home.</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"I had zero experience in makeup. After Shristi's bridal course, I did three weddings in my first month and earned more than my previous job. Life-changing!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">P</div>
+        <div>
+          <div class="author-name">Priya Sharma</div>
+          <div class="author-course">Bridal Makeup Course</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"The threading and waxing course taught me professional techniques I never found on YouTube. The live format means I could ask questions and get immediate feedback."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">A</div>
+        <div>
+          <div class="author-name">Anjali Verma</div>
+          <div class="author-course">Threading & Waxing</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"As a homemaker, I never thought I could start a business. Shristi's classes gave me skills AND confidence. I now take clients from home every weekend."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">R</div>
+        <div>
+          <div class="author-name">Rekha Gupta</div>
+          <div class="author-course">Complete Makeup Course</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENROLL FORM -->
+<section id="enroll">
+  <div class="enroll-container">
+    <div class="section-eyebrow" style="justify-content:center;">Join Us Today</div>
+    <h2 class="section-title">Enroll in Your<br/><em>Free</em> Course Now</h2>
+    <p class="section-desc">Takes less than 2 minutes. We'll send your class schedule on WhatsApp within 24 hours.</p>
+
+    <div class="enroll-form">
+      <div class="form-row">
+        <div class="field-group">
+          <label>Full Name *</label>
+          <input type="text" id="name" placeholder="Priya Sharma" required />
+        </div>
+        <div class="field-group">
+          <label>WhatsApp Number *</label>
+          <input type="tel" id="phone" placeholder="+91 98765 43210" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field-group">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="priya@gmail.com" />
+        </div>
+        <div class="field-group">
+          <label>City / State</label>
+          <input type="text" id="city" placeholder="Jaipur, Rajasthan" />
+        </div>
+      </div>
+      <div class="form-row single">
+        <div class="field-group">
+          <label>Choose Your Course *</label>
+          <select id="courseSelect">
+            <option value="">– Select a course –</option>
+            <option>Complete Bridal Makeup</option>
+            <option>Eye Makeup Mastery</option>
+            <option>Threading & Eyebrow Shaping</option>
+            <option>Full Body Waxing</option>
+            <option>Party & Glam Makeup</option>
+            <option>Skin Care Fundamentals</option>
+            <option>Contouring & Highlighting</option>
+            <option>Nail Art Beginner</option>
+            <option>HD Makeup Techniques</option>
+            <option>Airbrush Makeup</option>
+            <option>Lash & Brow Styling</option>
+            <option>Complete Beauty Professional</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row single">
+        <div class="field-group">
+          <label>Tell Us Your Goal (Optional)</label>
+          <textarea id="goal" placeholder="e.g. I want to start my own home beauty salon after completing the course…"></textarea>
+        </div>
+      </div>
+      <div class="form-submit">
+        <button type="button" onclick="handleEnroll()">
+          🎓 Enroll in Free Course Now
+        </button>
+      </div>
+      <p class="form-note">✦ <span>100% Free</span> · No credit card needed · Certificate included · Classes on WhatsApp/Zoom</p>
+      <div class="success-msg" id="successMsg">
+        🎉 <strong>You're enrolled!</strong> Welcome to Shristi Remote Beauty. We'll send your class schedule to your WhatsApp within 24 hours.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="text-decoration:none; margin-bottom:0;">
+        <div class="logo-mark">S</div>
+        <div class="logo-text" style="color:white;">
+          Shristi
+          <span class="logo-sub" style="color:rgba(255,255,255,0.4);">Remote Beauty</span>
+        </div>
+      </a>
+      <p>Professional beauty education for every Indian woman — free, live, and delivered right to your home.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-link" title="WhatsApp">📱</a>
+        <a href="#" class="social-link" title="Instagram">📸</a>
+        <a href="#" class="social-link" title="YouTube">▶️</a>
+        <a href="#" class="social-link" title="Facebook">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Courses</h4>
+      <ul>
+        <li><a href="#enroll">Bridal Makeup</a></li>
+        <li><a href="#enroll">Eye Makeup</a></li>
+        <li><a href="#enroll">Threading</a></li>
+        <li><a href="#enroll">Waxing</a></li>
+        <li><a href="#enroll">Skin Care</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#instructor">About Shristi</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#testimonials">Student Stories</a></li>
+        <li><a href="#enroll">Certificates</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+        <li><a href="mailto:hello@shristiremotebeauty.com">hello@shristiremotebeauty.com</a></li>
+        <li><a href="#">WhatsApp Us</a></li>
+        <li><a href="#">Instagram DM</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Shristi Remote Beauty. All rights reserved.</span>
+    <span>Made with ❤️ for every aspiring beauty professional in India</span>
+  </div>
+</footer>
+
+<!-- ENROLL MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2 id="modalTitle">Enroll Now</h2>
+    <p class="modal-sub" id="modalSub">Complete your free enrollment below.</p>
+    <div class="form-row">
+      <div class="field-group">
+        <label>Your Name *</label>
+        <input type="text" id="mName" placeholder="Full name" />
+      </div>
+      <div class="field-group">
+        <label>WhatsApp *</label>
+        <input type="tel" id="mPhone" placeholder="+91 …" />
+      </div>
+    </div>
+    <div class="form-row single" style="margin-top:16px;">
+      <div class="field-group">
+        <label>Selected Course</label>
+        <input type="text" id="mCourse" readonly style="background:var(--rose-light); color:var(--rose-dark); font-weight:500;" />
+      </div>
+    </div>
+    <div class="form-submit" style="margin-top:24px;">
+      <button type="button" onclick="handleModalEnroll()">Confirm Free Enrollment</button>
+    </div>
+    <div class="success-msg" id="modalSuccessMsg">
+      🎉 Enrolled! We'll WhatsApp you within 24 hours with your schedule.
+    </div>
+  </div>
+</div>
+
+<script>
+// ── COURSE DATA ──
+const COURSES = [
+  {
+    id: 1, cat: 'bridal',
+    icon: '👰', bg: 'linear-gradient(135deg,#F2D5D6,#C8636A)',
+    category: 'Bridal Artistry',
+    title: 'Complete Bridal Makeup',
+    desc: 'Full bridal look from skin prep, base, eyes, lips to finishing. Includes North & South Indian bridal styles.',
+    level: 'Beginner', duration: '4 Weeks', lessons: 18
+  },
+  {
+    id: 2, cat: 'makeup',
+    icon: '👁️', bg: 'linear-gradient(135deg,#D9EAF5,#7BACCF)',
+    category: 'Eye Artistry',
+    title: 'Eye Makeup Mastery',
+    desc: 'Smokey eye, cut crease, monolid techniques, lash application and eyeliner styles from classic to graphic.',
+    level: 'Beginner', duration: '2 Weeks', lessons: 10
+  },
+  {
+    id: 3, cat: 'hair',
+    icon: '🧵', bg: 'linear-gradient(135deg,#F5EDD8,#C9A96E)',
+    category: 'Threading',
+    title: 'Threading & Eyebrow Shaping',
+    desc: 'Professional facial threading technique for eyebrows, upper lip, and full face. Natural brow design included.',
+    level: 'Beginner', duration: '1 Week', lessons: 7
+  },
+  {
+    id: 4, cat: 'skin',
+    icon: '🕯️', bg: 'linear-gradient(135deg,#F0EAF8,#A78BC4)',
+    category: 'Waxing',
+    title: 'Full Body Waxing',
+    desc: 'Hot wax and cold wax techniques for legs, arms, underarms and facial waxing. Hygiene, safety, and aftercare.',
+    level: 'Intermediate', duration: '2 Weeks', lessons: 9
+  },
+  {
+    id: 5, cat: 'makeup',
+    icon: '✨', bg: 'linear-gradient(135deg,#F8E8E8,#E8A0A4)',
+    category: 'Glamour',
+    title: 'Party & Glam Makeup',
+    desc: 'Bold looks for events, parties, receptions and night functions. Sequins, glitter, bold lips and more.',
+    level: 'Intermediate', duration: '2 Weeks', lessons: 11
+  },
+  {
+    id: 6, cat: 'skin',
+    icon: '🌿', bg: 'linear-gradient(135deg,#E0F0E5,#6DBF82)',
+    category: 'Skin Care',
+    title: 'Skin Care Fundamentals',
+    desc: 'Understand skin types, build a skincare routine, facials, face packs, and skin brightening treatments.',
+    level: 'Beginner', duration: '2 Weeks', lessons: 8
+  },
+  {
+    id: 7, cat: 'makeup',
+    icon: '🎨', bg: 'linear-gradient(135deg,#FFF0D5,#F5A623)',
+    category: 'Technique',
+    title: 'Contouring & Highlighting',
+    desc: 'Face-shaping techniques for every face shape. Blush placement, strobing and natural-to-dramatic finishes.',
+    level: 'Intermediate', duration: '1 Week', lessons: 6
+  },
+  {
+    id: 8, cat: 'makeup',
+    icon: '💅', bg: 'linear-gradient(135deg,#FFE0EE,#E91E8C)',
+    category: 'Nail Art',
+    title: 'Nail Art for Beginners',
+    desc: 'Gel nails, acrylic, ombre, nail stamping, and hand-painted nail art from simple to festival designs.',
+    level: 'Beginner', duration: '2 Weeks', lessons: 10
+  },
+  {
+    id: 9, cat: 'bridal',
+    icon: '💍', bg: 'linear-gradient(135deg,#FCF0E0,#D4A050)',
+    category: 'HD Makeup',
+    title: 'HD & Airbrush Bridal Makeup',
+    desc: 'Camera-ready, high-definition makeup techniques used by top professional artists for weddings and shoots.',
+    level: 'Advanced', duration: '3 Weeks', lessons: 14
+  },
+];
+
+let currentFilter = 'all';
+
+function renderCourses(filter) {
+  const grid = document.getElementById('coursesGrid');
+  const filtered = filter === 'all' ? COURSES : COURSES.filter(c => c.cat === filter);
+  grid.innerHTML = filtered.map(c => `
+    <div class="course-card" data-cat="${c.cat}">
+      <div class="course-thumb" style="background:${c.bg}">
+        <span class="course-thumb-icon">${c.icon}</span>
+        <span class="course-badge-free">FREE</span>
+        <span class="course-badge-level">${c.level}</span>
+      </div>
+      <div class="course-body">
+        <div class="course-category">${c.category}</div>
+        <h3>${c.title}</h3>
+        <p>${c.desc}</p>
+        <div class="course-meta">
+          <span class="course-meta-item">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.3"/><path d="M7 4v3.5l2 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            ${c.duration}
+          </span>
+          <span class="course-meta-item">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="3" width="12" height="10" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M1 6h12" stroke="currentColor" stroke-width="1.3"/><path d="M4 1v3M10 1v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            ${c.lessons} Lessons
+          </span>
+        </div>
+        <button class="course-enroll-btn" onclick="openModal('${c.title}')">Enroll Free →</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterCourses(filter, el) {
+  currentFilter = filter;
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderCourses(filter);
+}
+
+renderCourses('all');
+
+// ── MODAL ──
+function openModal(courseName) {
+  document.getElementById('modalTitle').textContent = courseName;
+  document.getElementById('modalSub').textContent = 'You selected: ' + courseName + ' · Completely Free';
+  document.getElementById('mCourse').value = courseName;
+  document.getElementById('modalSuccessMsg').classList.remove('show');
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modalOverlay')) {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+function handleModalEnroll() {
+  const name = document.getElementById('mName').value.trim();
+  const phone = document.getElementById('mPhone').value.trim();
+  if (!name || !phone) {
+    alert('Please fill in your name and WhatsApp number.');
+    return;
+  }
+  document.getElementById('modalSuccessMsg').classList.add('show');
+  setTimeout(() => closeModal(), 2800);
+}
+
+// ── MAIN FORM ──
+function handleEnroll() {
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const course = document.getElementById('courseSelect').value;
+  if (!name || !phone || !course) {
+    alert('Please fill in your name, WhatsApp number, and select a course.');
+    return;
+  }
+  document.getElementById('successMsg').classList.add('show');
+  document.getElementById('name').value = '';
+  document.getElementById('phone').value = '';
+  document.getElementById('email').value = '';
+  document.getElementById('city').value = '';
+  document.getElementById('courseSelect').value = '';
+  document.getElementById('goal').value = '';
+  document.getElementById('successMsg').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+// ── NAVBAR SCROLL ──
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', scrollY > 40);
+});
+
+// ── MOBILE NAV ──
+function toggleMobileNav() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+function closeMobileNav() {
+  document.getElementById('mobileNav').classList.remove('open');
+}
+</script>
+</body>
+</html>
